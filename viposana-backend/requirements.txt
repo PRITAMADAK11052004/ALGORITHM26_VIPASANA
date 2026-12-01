@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+requests>=2.31
+numpy>=1.26
+pymupdf>=1.24
+python-docx>=1.1
+# Better retrieval (runs fully offline after the first model download).
+# If you skip this, the app falls back to a built-in keyword embedder.
+sentence-transformers>=2.7

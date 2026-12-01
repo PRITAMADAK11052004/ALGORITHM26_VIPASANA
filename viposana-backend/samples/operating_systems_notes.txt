@@ -1,0 +1,45 @@
+Operating Systems – Lecture Notes
+
+Process Management
+
+A process is a program in execution. Besides the program code, a process includes its current activity: the program counter, the contents of the processor registers, a stack holding temporary data such as function parameters and return addresses, and a data section holding global variables. The operating system tracks each process using a process control block (PCB). The PCB stores the process state, program counter, CPU registers, scheduling information, memory-management information, accounting information and I/O status information.
+
+A process moves through several states during its lifetime: new, ready, running, waiting (blocked) and terminated. A process in the ready state is waiting to be assigned to a processor. When the scheduler dispatches it, it becomes running. If it must wait for an I/O event, it moves to the waiting state, and when the event completes it returns to the ready state.
+
+A context switch happens when the CPU switches from one process to another. The kernel saves the state of the old process in its PCB and loads the saved state of the new process. Context-switch time is pure overhead because the system does no useful work while switching. Hardware support, such as multiple register sets, can reduce this time.
+
+CPU Scheduling
+
+The CPU scheduler selects one of the processes in the ready queue and allocates the CPU to it. Scheduling criteria include CPU utilization, throughput, turnaround time, waiting time and response time. First-Come, First-Served (FCFS) is the simplest algorithm: the process that requests the CPU first gets it first. FCFS is non-preemptive and suffers from the convoy effect, where short processes wait behind one long process.
+
+Shortest-Job-First (SJF) schedules the process with the smallest next CPU burst. SJF is provably optimal in minimizing average waiting time, but it is difficult to implement because the length of the next CPU burst cannot be known in advance; it is usually estimated using exponential averaging of previous bursts. The preemptive version of SJF is called Shortest-Remaining-Time-First.
+
+Round Robin (RR) is designed for time-sharing systems. Each process receives a small unit of CPU time called a time quantum, typically 10 to 100 milliseconds. After the quantum expires, the process is preempted and placed at the end of the ready queue. If the quantum is very large, RR behaves like FCFS; if it is very small, context-switch overhead dominates. Priority scheduling assigns each process a priority and runs the highest priority first; its main problem is starvation, where low-priority processes may never run. Aging, which gradually increases the priority of waiting processes, solves starvation.
+
+Process Synchronization
+
+When several processes access shared data concurrently, the outcome can depend on the order of execution. This situation is called a race condition. The critical section is the segment of code in which a process accesses shared resources. A solution to the critical-section problem must satisfy three requirements: mutual exclusion, progress and bounded waiting.
+
+A semaphore is an integer variable accessed only through two atomic operations, wait (P) and signal (V). A counting semaphore can range over an unrestricted domain and is used to control access to a resource with several instances. A binary semaphore ranges only between 0 and 1 and behaves similarly to a mutex lock. A mutex lock has an owner: the thread that acquired the lock must be the one to release it, whereas a semaphore can be signalled by a different process.
+
+The producer-consumer problem uses a bounded buffer. The producer must wait when the buffer is full and the consumer must wait when it is empty. A solution uses three semaphores: mutex for exclusive access to the buffer, empty counting free slots, and full counting filled slots.
+
+Deadlocks
+
+A deadlock occurs when a set of processes is blocked because each process holds a resource and waits for another resource held by another process in the set. Four conditions must hold simultaneously for deadlock: mutual exclusion, hold and wait, no preemption and circular wait. Deadlock prevention ensures that at least one of these conditions can never hold. Deadlock avoidance requires advance information about resource needs; the Banker's algorithm checks whether granting a request keeps the system in a safe state. A safe state is one in which there exists a sequence of processes such that each can obtain its maximum resources and finish. Deadlock detection allows the system to enter a deadlock and then uses a resource-allocation graph or a detection algorithm to find and recover from it.
+
+Memory Management
+
+Paging avoids external fragmentation by dividing physical memory into fixed-size blocks called frames and logical memory into blocks of the same size called pages. A page table maps each page number to a frame number. The logical address is divided into a page number and a page offset. A translation look-aside buffer (TLB) is a small, fast hardware cache of page-table entries that speeds up address translation. The effective access time depends on the TLB hit ratio.
+
+Segmentation supports the user's view of memory: a program is a collection of segments such as the main program, functions, the stack and the symbol table. Segments have variable length, so segmentation can suffer from external fragmentation, unlike paging, which can suffer from internal fragmentation in the last page of a process.
+
+Virtual memory allows execution of processes that are not completely in memory. With demand paging, a page is loaded only when it is needed. When a process references a page that is not in memory, a page fault occurs and the operating system loads the page from disk. If no free frame is available, a page-replacement algorithm picks a victim page. FIFO replaces the oldest page and can show Belady's anomaly, where more frames cause more page faults. The optimal algorithm replaces the page that will not be used for the longest time; it has the lowest fault rate but needs future knowledge, so it is used mainly as a benchmark. Least Recently Used (LRU) replaces the page that has not been used for the longest time and approximates the optimal algorithm.
+
+Thrashing occurs when a process spends more time paging than executing because it does not have enough frames. The working-set model uses a window of the most recent page references to estimate how many frames a process needs, and the system can suspend a process if the total demand exceeds the available frames.
+
+File Systems and Disk Scheduling
+
+Files can be allocated on disk using contiguous, linked or indexed allocation. Contiguous allocation gives excellent read performance and simple direct access but suffers from external fragmentation. Linked allocation removes external fragmentation but does not support efficient direct access, and a damaged pointer can break the chain. Indexed allocation brings all pointers together into an index block and supports direct access without external fragmentation.
+
+Disk scheduling decides the order in which pending disk requests are served to reduce seek time. FCFS is fair but can cause long head movements. SSTF, shortest seek time first, serves the request closest to the current head position and can cause starvation. SCAN, also called the elevator algorithm, moves the head in one direction serving requests until it reaches the end, then reverses direction.

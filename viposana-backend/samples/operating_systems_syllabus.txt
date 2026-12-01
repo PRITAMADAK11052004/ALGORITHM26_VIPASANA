@@ -1,0 +1,31 @@
+CS301 – Operating Systems (Syllabus)
+
+Unit 1: Introduction to Operating Systems
+1.1 Functions and goals of an operating system
+1.2 System calls and kernel structure
+1.3 Monolithic kernels vs microkernels
+
+Unit 2: Process Management
+2.1 Process states and the process control block
+2.2 Threads and multithreading models
+2.3 CPU scheduling algorithms: FCFS, SJF, Round Robin, Priority
+2.4 Context switching
+
+Unit 3: Process Synchronization
+3.1 The critical-section problem
+3.2 Semaphores and mutex locks
+3.3 Classical problems: producer-consumer, readers-writers, dining philosophers
+3.4 Deadlock: conditions, prevention, avoidance, detection
+
+Unit 4: Memory Management
+4.1 Paging and segmentation
+4.2 Virtual memory and demand paging
+4.3 Page replacement algorithms: FIFO, LRU, Optimal
+4.4 Thrashing and the working-set model
+
+Unit 5: File Systems and I/O
+5.1 File allocation methods: contiguous, linked, indexed
+5.2 Directory structures
+5.3 Disk scheduling: FCFS, SSTF, SCAN
+
+Marks: Internal 40, End-semester 60. Reference books: Silberschatz, Tanenbaum.
